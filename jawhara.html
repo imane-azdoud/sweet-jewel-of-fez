@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍯The Sweet Jewel of Fez</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --gold: #d4af37;
+            --deep-gold: #b8860b;
+            --cream: #f5f5dc;
+            --terracotta: #cd853f;
+            --emerald: #2ecc71;
+            --deep-red: #8b0000;
+            --warm-orange: #ff8c42;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+            cursor: none;
+        }
+        
+        /* Curseur personnalisé maghrébin */
+        .custom-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+        
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px var(--gold);
+        }
+        
+        .cursor-ring {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.7;
+            animation: pulse-ring 2s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.3; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+        }
+        
+        /* Particules flottantes */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Hero Section avec effet parallax 3D */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                linear-gradient(45deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(139, 0, 0, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="moroccan" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10,2 L18,10 L10,18 L2,10 Z" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23moroccan)"/></svg>') repeat;
+            opacity: 0.3;
+            animation: pattern-move 20s linear infinite;
+        }
+        
+        @keyframes pattern-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 5;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--gold), var(--warm-orange), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: glow-title 3s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        @keyframes glow-title {
+            0% { filter: brightness(1) drop-shadow(0 0 20px rgba(212, 175, 55, 0.3)); }
+            100% { filter: brightness(1.2) drop-shadow(0 0 40px rgba(212, 175, 55, 0.6)); }
+        }
+        
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--cream);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: rgba(245, 245, 220, 0.8);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Bouton CTA avec effet morphing */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--gold), var(--deep-gold));
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.5s forwards;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Section principale avec glassmorphism */
+        .main-content {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .recipe-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .recipe-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .recipe-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .recipe-image:hover {
+            transform: scale(1.02);
+            filter: saturate(1.4) contrast(1.2);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        
+        /* Grille d'ingrédients avec animations */
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .ingredient-item {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ingredient-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.3s ease;
+        }
+        
+        .ingredient-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        .ingredient-item:hover::before {
+            left: 100%;
+        }
+        
+        .ingredient-icon {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .ingredient-btn {
+            background: linear-gradient(45deg, var(--gold), var(--warm-orange));
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        
+        .ingredient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .popup {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(45, 24, 16, 0.95));
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .popup::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            animation: rotate 8s linear infinite;
+            pointer-events: none;
+        }
+        
+        .popup-overlay.active .popup {
+            transform: scale(1) translateY(0);
+        }
+        
+        .popup-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .popup h3 {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .popup p {
+            color: var(--cream);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .popup-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            color: var(--cream);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .popup-input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            border-color: var(--warm-orange);
+        }
+        
+        .popup-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .popup-btn {
+            background: linear-gradient(45deg, var(--gold), var(--deep-gold));
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .popup-btn.secondary {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid var(--gold);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .star {
+            font-size: 2rem;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .star.active, .star:hover {
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--gold);
+            transform: scale(1.2);
+        }
+        
+        .steps-timeline {
+            position: relative;
+            margin: 50px 0;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--gold), var(--deep-gold));
+        }
+        
+        .step-item {
+            position: relative;
+            margin-left: 80px;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 3px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+        
+        .step-item::before {
+            content: attr(data-step);
+            position: absolute;
+            left: -65px;
+            top: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .step-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .cultural-section {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(212, 175, 55, 0.1));
+            padding: 80px 0;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cultural-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="islamic" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><polygon points="20,5 35,20 20,35 5,20" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="1"/><circle cx="20" cy="20" r="3" fill="rgba(212,175,55,0.1)"/></pattern></defs><rect width="200" height="200" fill="url(%23islamic)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .cultural-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--cream);
+        }
+        
+        .cultural-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--gold), var(--deep-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        }
+        
+        .social-link:hover::before {
+            transform: scale(1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .recipe-card {
+                padding: 30px 20px;
+            }
+            
+            .ingredients-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-item {
+                margin-left: 60px;
+            }
+            
+            .timeline-line {
+                left: 20px;
+            }
+            
+            .step-item::before {
+                left: -45px;
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.4s; }
+        .fade-in:nth-child(4) { animation-delay: 0.6s; }
+        
+        .highlight-text {
+            background: linear-gradient(120deg, transparent 0%, rgba(212, 175, 55, 0.3) 50%, transparent 100%);
+            background-size: 200% 100%;
+            transition: background-position 0.3s ease;
+        }
+        
+        .highlight-text:hover {
+            background-position: 100% 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring"></div>
+    </div>
+    
+    <div class="particles" id="particles"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>جوهرة</h1>
+            <h2 class="hero-subtitle">The Sweet Jewel of Fez</h2>
+            <p class="hero-description">
+                Discover this traditional Moroccan summer dessert, 
+                a harmony of flavors that makes every bite pure joy.
+            </p>
+            <a href="#recipe" class="cta-button">Discover the recipe</a>
+        </div>
+    </section>
+    
+
+    <main class="main-content">
+        <div class="container">
+ 
+            <div class="recipe-card fade-in" id="recipe">
+                <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/171/735/original/%D8%AA%D8%AD%D9%84%D9%8A%D8%A9__%D8%AC%D9%88%D9%87%D8%B1%D8%A9_%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9_%D9%81%D8%A7%D8%B3%D9%8A%D8%A9_moroccan_dessert_%F0%9F%87%B2%F0%9F%87%A6_nadias_table_%282%29.jpg?1754431823" 
+                     alt="Jawhara - Dessert Marocain" class="recipe-image">
+                
+                <h2 class="section-title">Why Jawhara Is the Ultimate Summer Treat</h2>
+                <p style="color: var(--cream); font-size: 1.2rem; line-height: 1.8; text-align: center; margin-bottom: 40px;">
+                    <span class="highlight-text">Jawhara</span> isn’t just a dessert it's an <em>experience.</em> 
+                    With its light, fresh taste and smooth texture,
+                    it’s the perfect treat for warm summer evenings.<strong> What makes it special?</strong> 
+                    It brings together <span class="highlight-text">centuries of tradition</span> with modern simplicity.
+                </p>
+            </div>
+            
+            <div class="recipe-card fade-in">
+                <h2 class="section-title">Ingredients</h2>
+                <div class="ingredients-grid">
+                    <div class="ingredient-item">
+                        <div class="ingredient-icon">
+                            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=100&h=100&fit=crop&crop=center" alt="Milk" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h3>Whole milk</h3>
+                        <p>300 ml (1¼ cup)</p>
+                        <button class="ingredient-btn" data-ingredient="milk">Learn more</button>
+                    </div>
+                    <div class="ingredient-item">
+                        <div class="ingredient-icon">
+                            <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/076/original/689ba7089a880_download.jpg?1755031360" alt="dough" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h3>Warqa pastry dough</h3>
+                        <p>5 sheets</p>
+                        <button class="ingredient-btn" data-ingredient="dough">Learn more</button>
+                    </div>
+                    <div class="ingredient-item">
+                        <div class="ingredient-icon">
+                            <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/077/original/689ba80a219c5_download.jpg?1755031634" alt="Sugar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h3>Sugar</h3>
+                        <p>45g of sugar (60g if you want it a little sweeter)</p>
+                        <button class="ingredient-btn" data-ingredient="sugar">Learn more</button>
+                    </div>
+                    <div class="ingredient-item">
+                        <div class="ingredient-icon">
+                            <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/078/original/689ba8e2f047c_download.jpg?1755031796" alt="Fleur d'oranger" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h3>Orange blossom water</h3>
+                        <p>1 heaping tablespoon</p>
+                        <button class="ingredient-btn" data-ingredient="orange-blossom">Learn more</button>
+                    </div>
+                    <div class="ingredient-item">
+                        <div class="ingredient-icon">
+                            <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/079/original/689ba9f706e61_download.jpg?1755032073" alt="Amandes" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h3>Roasted almonds</h3>
+                        <p>50g of flaked almonds</p>
+                        <button class="ingredient-btn" data-ingredient="almonds">Learn more</button>
+                    </div>
+                    <div class="ingredient-item">
+                        <div class="ingredient-icon">
+                            <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/081/original/689baaed86b00_download.jpg?1755032321" alt="Cannelle" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h3>Cinnamon</h3>
+                        <p>1 cinnamon stick</p>
+                        <button class="ingredient-btn" data-ingredient="cinnamon">Learn more</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe-card fade-in">
+                <h2 class="section-title">Ritual of preparation</h2>
+                <div class="steps-timeline">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="step-item" data-step="1">
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Infuse Essence</h3>
+                        <p style="color: var(--cream);">
+                            Add 200 ml (¾ cup + 2 tbsp) whole milk, cinnamon stick, sugar, and orange blossom water to a saucepan. Heat until boiling, then set aside.
+                        </p>
+                    </div>
+                    
+                    <div class="step-item" data-step="2">
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Weave Silk</h3>
+                        <p style="color: var(--cream);">
+                            Mix remaining milk with cornstarch until smooth. Once infused milk cools, add mixture and cook over medium-low heat, stirring until thick.
+                        </p>
+                    </div>
+                    
+                    <div class="step-item" data-step="3">
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Golden Veil</h3>
+                        <p style="color: var(--cream);">
+                            Cut pastry sheets into circles, fry in hot oil until golden, and drain on absorbent paper.
+                        </p>
+                    </div>
+                    
+                    <div class="step-item" data-step="4">
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Layer Dreams</h3>
+                        <p style="color: var(--cream);">
+                            Alternate fried pastry sheets with sauce and chopped roasted almonds. Garnish with extra sauce and almonds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Section culturelle -->
+    <section class="cultural-section">
+        <div class="container">
+            <div class="cultural-content">
+                <h2 class="section-title">Legacy of Fez</h2>
+                <p class="cultural-text">
+                    "In the palaces of Fez, Jawhara was cherished as a symbol of elegance and hospitality.
+Its recipe has been passed down through generations, each family adding its own touch.
+Today, I’m bringing it to you, so a taste of Morocco can brighten your summer."
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3 style="color: var(--gold); margin-bottom: 20px;">Share the delight</h3>
+            <div class="social-links">
+                <a href="#" class="social-link" data-popup="share">📤</a>
+                <a href="#" class="social-link" data-popup="rating">⭐</a>
+                <a href="#" class="social-link" data-popup="contact">💌</a>
+            </div>
+            <p style="color: var(--cream); opacity: 0.8;">
+                Made with ❤️ and mint tea
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Popups -->
+    <div class="popup-overlay" id="popup-overlay">
+        <div class="popup">
+            <button class="close-btn" id="close-popup">×</button>
+            <div class="popup-content" id="popup-content">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Gestion du curseur personnalisé
+        const cursor = document.querySelector('.custom-cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        // Effet hover sur les éléments interactifs
+        const interactiveElements = document.querySelectorAll('a, button, .ingredient-item, .step-item');
+        
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.5)';
+                cursor.style.mixBlendMode = 'difference';
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.mixBlendMode = 'difference';
+            });
+        });
+        
+        // Génération de particules flottantes
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+        
+        // Créer des particules périodiquement
+        setInterval(createParticle, 300);
+        
+        // Animation des éléments au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Scroll fluide pour les liens internes
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Effet parallax sur le hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const heroContent = document.querySelector('.hero-content');
+            
+            if (hero && heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - scrolled / window.innerHeight;
+            }
+        });
+        
+        // Animation de typing pour le titre
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            const originalText = element.textContent;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+        
+        // Effet de révélation progressive des ingrédients
+        const ingredientItems = document.querySelectorAll('.ingredient-item');
+        const ingredientObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0) scale(1)';
+                    }, index * 150);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        ingredientItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px) scale(0.9)';
+            item.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            ingredientObserver.observe(item);
+        });
+        
+        // Effet de compteur animé pour les temps de cuisson
+        function animateNumber(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateNumber() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start);
+                    requestAnimationFrame(updateNumber);
+                } else {
+                    element.textContent = target;
+                }
+            }
+            updateNumber();
+        }
+        
+        // Gestion des animations au hover pour les images
+        const recipeImage = document.querySelector('.recipe-image');
+        if (recipeImage) {
+            recipeImage.addEventListener('mouseenter', () => {
+                recipeImage.style.filter = 'saturate(1.4) contrast(1.2) brightness(1.1)';
+            });
+            
+            recipeImage.addEventListener('mouseleave', () => {
+                recipeImage.style.filter = 'saturate(1.2) contrast(1.1) brightness(1)';
+            });
+        }
+        
+        // Effet de glitch subtil sur le titre principal
+        const mainTitle = document.querySelector('.hero h1');
+        if (mainTitle) {
+            setInterval(() => {
+                if (Math.random() < 0.1) { // 10% de chance
+                    mainTitle.style.textShadow = '2px 0 #ff0000, -2px 0 #00ffff';
+                    setTimeout(() => {
+                        mainTitle.style.textShadow = '0 0 30px rgba(212, 175, 55, 0.5)';
+                    }, 100);
+                }
+            }, 3000);
+        }
+        
+        // Système de particules avancé avec interaction
+        class ParticleSystem {
+            constructor() {
+                this.particles = [];
+                this.mouse = { x: 0, y: 0 };
+                this.canvas = document.createElement('canvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.setupCanvas();
+                this.bindEvents();
+                this.animate();
+            }
+            
+            setupCanvas() {
+                this.canvas.style.position = 'fixed';
+                this.canvas.style.top = '0';
+                this.canvas.style.left = '0';
+                this.canvas.style.pointerEvents = 'none';
+                this.canvas.style.zIndex = '1';
+                document.body.appendChild(this.canvas);
+                this.resize();
+            }
+            
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+            
+            bindEvents() {
+                window.addEventListener('resize', () => this.resize());
+                document.addEventListener('mousemove', (e) => {
+                    this.mouse.x = e.clientX;
+                    this.mouse.y = e.clientY;
+                });
+            }
+            
+            createParticle() {
+                return {
+                    x: Math.random() * this.canvas.width,
+                    y: this.canvas.height + 10,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: -Math.random() * 3 - 1,
+                    size: Math.random() * 3 + 1,
+                    opacity: Math.random() * 0.5 + 0.3,
+                    color: `hsl(${45 + Math.random() * 30}, 70%, 60%)`
+                };
+            }
+            
+            updateParticles() {
+                this.particles = this.particles.filter(particle => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    particle.opacity -= 0.005;
+                    
+                    // Interaction avec la souris
+                    const dx = this.mouse.x - particle.x;
+                    const dy = this.mouse.y - particle.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        particle.vx += dx * 0.0001;
+                        particle.vy += dy * 0.0001;
+                    }
+                    
+                    return particle.opacity > 0 && particle.y > -10;
+                });
+                
+                // Ajouter de nouvelles particules
+                if (this.particles.length < 50 && Math.random() < 0.3) {
+                    this.particles.push(this.createParticle());
+                }
+            }
+            
+            render() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                this.particles.forEach(particle => {
+                    this.ctx.save();
+                    this.ctx.globalAlpha = particle.opacity;
+                    this.ctx.fillStyle = particle.color;
+                    this.ctx.beginPath();
+                    this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    this.ctx.fill();
+                    this.ctx.restore();
+                });
+            }
+            
+            animate() {
+                this.updateParticles();
+                this.render();
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+        
+        // Initialiser le système de particules avancé
+        new ParticleSystem();
+        
+        // Système de Popups Interactifs
+        const popupOverlay = document.getElementById('popup-overlay');
+        const popupContent = document.getElementById('popup-content');
+        const closeBtn = document.getElementById('close-popup');
+        
+        // Données des ingrédients
+        const ingredientData = {
+            'milk': {
+                title: '🥛Whole premium milk',
+                content: 'Whole milk brings the rich, creamy taste that defines Jawhara.',
+                tip: 'Tip: Use organic milk for a more authentic flavor!'
+            },
+            'dough': {
+                title: '🫓Warqa pastry dough',
+                content: 'The thin, delicate Warqa pastry gives Jawhara its signature crisp layers. Its light, flaky texture contrasts beautifully with the creamy filling, adding a satisfying crunch to every bite.',
+                tip: 'Tip: For best results, keep the dough covered with a damp cloth while you work to prevent it from drying out.'
+            },
+            'sugar': {
+                title: '🍚Sugar',
+                content: 'Sugar adds the gentle sweetness that balances Jawhara’s rich creaminess and crisp pastry. Its fine crystals dissolve perfectly into the milk mixture, creating a smooth, harmonious flavor.',
+                tip: 'Tip: Use fine caster sugar for quicker dissolving and a more even sweetness throughout the dessert.'
+            },
+            'orange-blossom': {
+                title: '🌸Orange blossom water',
+                content: 'Orange blossom water brings a fragrant, floral note that lifts Jawhara’s sweetness and adds a touch of Moroccan elegance. Its delicate aroma makes each bite feel light, fresh, and irresistible.',
+                tip: 'Tip: Use it sparingly, just a few drops are enough to perfume the dessert without overpowering its other flavors.'
+            },
+            'almonds': {
+                title: '🌰Flaked almonds',
+                content: 'Flaked almonds add a delicate crunch and nutty depth that perfectly complements Jawhara’s creamy filling and crisp pastry. They also bring a beautiful golden finish when lightly toasted.',
+                tip: 'Secret: Toast the almonds gently over low heat or in the oven until just golden, this enhances their flavor and adds an irresistible aroma.'
+            },
+            'cinnamon': {
+                title: '🪵Cinnamon',
+                content: 'Cinnamon adds a warm, aromatic spice that balances Jawhara’s sweetness and enhances its rich, nutty flavors. Its subtle heat and earthy notes give the dessert a comforting, traditional touch.',
+                tip: 'Tip: Use freshly ground cinnamon for a more vibrant aroma and deeper flavor, just a light sprinkle is enough to transform the dish.'
+            }
+        };
+        
+        // Contenu des popups pour les boutons sociaux
+        const socialPopups = {
+            'share': {
+                title: '📤 Share the recipe',
+                content: `
+                    <p>Share this tasty summer recipe with friends and family!</p>
+                    <div class="popup-buttons">
+                        <button class="popup-btn" onclick="shareRecipe('facebook')">Facebook</button>
+                        <button class="popup-btn" onclick="shareRecipe('twitter')">Twitter</button>
+                        <button class="popup-btn" onclick="shareRecipe('whatsapp')">WhatsApp</button>
+                        <button class="popup-btn" onclick="copyRecipe()">Copy link</button>
+                    </div>
+                `
+            },
+            'rating': {
+                title: '⭐ Rate this Recipe',
+                content: `
+                    <p>What do you think of this Jawhara recipe?</p>
+                    <div class="rating-stars">
+                        <span class="star" data-rating="1">⭐</span>
+                        <span class="star" data-rating="2">⭐</span>
+                        <span class="star" data-rating="3">⭐</span>
+                        <span class="star" data-rating="4">⭐</span>
+                        <span class="star" data-rating="5">⭐</span>
+                    </div>
+                    <textarea class="popup-input" placeholder="Leave a comment (if you like)..." rows="3"></textarea>
+                    <div class="popup-buttons">
+                        <button class="popup-btn" onclick="submitRating()">Send</button>
+                        <button class="popup-btn secondary" onclick="closePopup()">Cancel</button>
+                    </div>
+                `
+
+            },
+
+
+'contact': {
+    title: '💌 Contact us',
+    content: `
+        <p>A question about the recipe? We are here to help!</p>
+        <input type="text" class="popup-input" placeholder="Your name">
+        <input type="email" class="popup-input" placeholder="Your email">
+        <textarea class="popup-input" placeholder="Your message..." rows="4"></textarea>
+        <div class="popup-buttons">
+            <button class="popup-btn" onclick="sendMessage()">Send</button>
+            <button class="popup-btn secondary" onclick="closePopup()">Cancel</button>
+        </div>
+    `
+}
+
+        };
+        
+        // Ouvrir popup
+        function openPopup(content) {
+            popupContent.innerHTML = content;
+            popupOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Animation d'entrée avec delay pour les éléments
+            setTimeout(() => {
+                const elements = popupContent.querySelectorAll('.popup-btn, .star, .popup-input');
+                elements.forEach((el, index) => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        el.style.transition = 'all 0.3s ease';
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 100);
+        }
+        
+        // Fermer popup
+        function closePopup() {
+            popupOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Event listeners pour les boutons d'ingrédients
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('ingredient-btn')) {
+                const ingredient = e.target.dataset.ingredient;
+                const data = ingredientData[ingredient];
+                if (data) {
+                    const content = `
+                        <h3>${data.title}</h3>
+                        <p>${data.content}</p>
+                        <div style="background: rgba(212, 175, 55, 0.1); padding: 15px; border-radius: 10px; border-left: 3px solid var(--gold); margin: 20px 0;">
+                            <strong style="color: var(--gold);">💡 ${data.tip}</strong>
+                        </div>
+                        <div class="popup-buttons">
+                            <button class="popup-btn" onclick="closePopup()">Perfect!</button>
+                        </div>
+                    `;
+                    openPopup(content);
+                }
+            }
+            
+            // Event listeners pour les boutons sociaux
+            if (e.target.dataset.popup) {
+                e.preventDefault();
+                const popupType = e.target.dataset.popup;
+    
+                const popupData = socialPopups[popupType];
+                if (popupData) {
+                    const content = `<h3>${popupData.title}</h3>${popupData.content}`;
+                    openPopup(content);
+                }
+            }
+        });
+        
+        // Fermer popup avec bouton X ou clic sur overlay
+        closeBtn.addEventListener('click', closePopup);
+        popupOverlay.addEventListener('click', (e) => {
+            if (e.target === popupOverlay) closePopup();
+        });
+        
+        // Système de notation par étoiles
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('star')) {
+                const rating = e.target.dataset.rating;
+                const stars = document.querySelectorAll('.star');
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+            }
+        });
+        
+        // Fonctions utilitaires pour les interactions
+        function shareRecipe(platform) {
+            const url = window.location.href;
+            const text = "Découvrez cette délicieuse recette de Jawhara, le dessert marocain traditionnel!";
+            
+            let shareUrl;
+            switch(platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+                    break;
+            }
+            
+            if (shareUrl) {
+                window.open(shareUrl, '_blank');
+                closePopup();
+            }
+        }
+        
+        function copyRecipe() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('Link copied to clipboard!');
+                closePopup();
+            });
+        }
+        
+        function submitRating() {
+            const activeStars = document.querySelectorAll('.star.active').length;
+            const comment = document.querySelector('.popup-input').value;
+            
+            // Simulation d'envoi
+            const content = `
+                <h3>🎉 Thank you!</h3>
+                <p>Your rating of ${activeStars} star${activeStars > 1 ? 's' : ''} has been recorded!</p>
+                ${comment ? `<p><em>"${comment}"</em></p>` : ''}
+                <div class="popup-buttons">
+                    <button class="popup-btn" onclick="closePopup()">Perfect!</button>
+                </div>
+            `;
+            openPopup(content);
+        }
+        
+        function sendMessage() {
+            const inputs = document.querySelectorAll('.popup-input');
+            const name = inputs[0].value;
+            const email = inputs[1].value;
+            const message = inputs[2].value;
+            
+            if (name && email && message) {
+                const content = `
+                    <h3>✅ Message Sent!</h3>
+                    <p>Thank you ${name}! We will reply soon to ${email}</p>
+                    <div class="popup-buttons">
+                        <button class="popup-btn" onclick="closePopup()">Perfect!</button>
+                    </div>
+                `;
+                openPopup(content);
+            } else {
+                alert('Please fill in all fields!');
+            }
+        }
+        
+        // Effets de hover améliorés pour les images
+        document.querySelectorAll('.ingredient-icon img').forEach(img => {
+            img.addEventListener('mouseenter', () => {
+                img.style.transform = 'scale(1.1) rotate(5deg)';
+                img.style.boxShadow = '0 8px 25px rgba(212, 175, 55, 0.4)';
+            });
+            
+            img.addEventListener('mouseleave', () => {
+                img.style.transform = 'scale(1) rotate(0deg)';
+                img.style.boxShadow = 'none';
+            });
+        });
+        
+        // Keyboard navigation for accessibility
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+                closePopup();
+            }
+        });
+        
+        // Effet de lueur qui suit la souris
+        const glowEffect = document.createElement('div');
+        glowEffect.style.cssText = `
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transition: transform 0.1s ease;
+        `;
+        document.body.appendChild(glowEffect);
+        
+        document.addEventListener('mousemove', (e) => {
+            glowEffect.style.left = (e.clientX - 100) + 'px';
+            glowEffect.style.top = (e.clientY - 100) + 'px';
+        });
+        
+        // Son d'ambiance (simulé par des vibrations visuelles)
+        function createAmbientEffect() {
+            const elements = document.querySelectorAll('.recipe-card');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.transform = 'scale(1.005)';
+                    setTimeout(() => {
+                        el.style.transform = 'scale(1)';
+                    }, 200);
+                }, index * 100);
+            });
+        }
+        
+        // Démarrer l'effet d'ambiance périodiquement
+        setInterval(createAmbientEffect, 8000);
+        
+        // Performance optimization: Pause animations when tab is not visible
+        document.addEventListener('visibilitychange', () => {
+            const animations = document.querySelectorAll('*');
+            if (document.hidden) {
+                animations.forEach(el => {
+                    el.style.animationPlayState = 'paused';
+                });
+            } else {
+                animations.forEach(el => {
+                    el.style.animationPlayState = 'running';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
