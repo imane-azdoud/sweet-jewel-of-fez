@@ -30,13 +30,13 @@
             cursor: none;
         }
         
-        /* Curseur personnalisé maghrébin */
+        /* custom curson */
         .custom-cursor {
             position: fixed;
             width: 30px;
             height: 30px;
             pointer-events: none;
-            z-index: 10000;
+            z-index: 99999;
             mix-blend-mode: difference;
             transition: transform 0.2s ease;
         }
@@ -72,7 +72,7 @@
             100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
         }
         
-        /* Particules flottantes */
+        /* floating animation */
         .particles {
             position: fixed;
             top: 0;
@@ -100,7 +100,7 @@
             100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
         }
         
-        /* Hero Section avec effet parallax 3D */
+        /* hero section with effect */
         .hero {
             height: 100vh;
             position: relative;
@@ -180,7 +180,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
         
-        /* Bouton CTA avec effet morphing */
+        /* morphing effect button */
         .cta-button {
             display: inline-block;
             padding: 15px 40px;
@@ -218,7 +218,7 @@
             left: 100%;
         }
         
-        /* Section principale avec glassmorphism */
+        /* glassmorphism effect section*/
         .main-content {
             padding: 100px 0;
             position: relative;
@@ -298,7 +298,7 @@
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
         
-        /* Grille d'ingrédients avec animations */
+        /* ingredients grid */
         .ingredients-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -361,8 +361,9 @@
             box-shadow: 0 6px 16px rgba(212, 175, 55, 0.5);
         }
         
-        /* Popup Styles */
+        /* popup styling css */
         .popup-overlay {
+            cursor: none;
             position: fixed;
             top: 0;
             left: 0;
@@ -385,6 +386,7 @@
         }
         
         .popup {
+            cursor: none;
             background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(45, 24, 16, 0.95));
             backdrop-filter: blur(20px);
             border: 2px solid var(--gold);
@@ -485,6 +487,7 @@
         }
         
         .close-btn {
+            cursor: pointer;
             position: absolute;
             top: 15px;
             right: 15px;
@@ -737,7 +740,7 @@
                 <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/171/735/original/%D8%AA%D8%AD%D9%84%D9%8A%D8%A9__%D8%AC%D9%88%D9%87%D8%B1%D8%A9_%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9_%D9%81%D8%A7%D8%B3%D9%8A%D8%A9_moroccan_dessert_%F0%9F%87%B2%F0%9F%87%A6_nadias_table_%282%29.jpg?1754431823" 
                      alt="Jawhara - Dessert Marocain" class="recipe-image">
                 
-                <h2 class="section-title">Why Jawhara Is the Ultimate Summer Treat</h2>
+                <h2 class="section-title">Why Jawhara is the ultimate summer treat</h2>
                 <p style="color: var(--cream); font-size: 1.2rem; line-height: 1.8; text-align: center; margin-bottom: 40px;">
                     <span class="highlight-text">Jawhara</span> isn’t just a dessert it's an <em>experience.</em> 
                     With its light, fresh taste and smooth texture,
@@ -785,7 +788,7 @@
                         <div class="ingredient-icon">
                             <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/079/original/689ba9f706e61_download.jpg?1755032073" alt="Amandes" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
                         </div>
-                        <h3>Roasted almonds</h3>
+                        <h3>Flaked almonds</h3>
                         <p>50g of flaked almonds</p>
                         <button class="ingredient-btn" data-ingredient="almonds">Learn more</button>
                     </div>
@@ -806,28 +809,28 @@
                     <div class="timeline-line"></div>
                     
                     <div class="step-item" data-step="1">
-                        <h3 style="color: var(--gold); margin-bottom: 10px;">Infuse Essence</h3>
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Infuse essence</h3>
                         <p style="color: var(--cream);">
                             Add 200 ml (¾ cup + 2 tbsp) whole milk, cinnamon stick, sugar, and orange blossom water to a saucepan. Heat until boiling, then set aside.
                         </p>
                     </div>
                     
                     <div class="step-item" data-step="2">
-                        <h3 style="color: var(--gold); margin-bottom: 10px;">Weave Silk</h3>
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Weave silk</h3>
                         <p style="color: var(--cream);">
                             Mix remaining milk with cornstarch until smooth. Once infused milk cools, add mixture and cook over medium-low heat, stirring until thick.
                         </p>
                     </div>
                     
                     <div class="step-item" data-step="3">
-                        <h3 style="color: var(--gold); margin-bottom: 10px;">Golden Veil</h3>
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Golden veil</h3>
                         <p style="color: var(--cream);">
                             Cut pastry sheets into circles, fry in hot oil until golden, and drain on absorbent paper.
                         </p>
                     </div>
                     
                     <div class="step-item" data-step="4">
-                        <h3 style="color: var(--gold); margin-bottom: 10px;">Layer Dreams</h3>
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Layer dreams</h3>
                         <p style="color: var(--cream);">
                             Alternate fried pastry sheets with sauce and chopped roasted almonds. Garnish with extra sauce and almonds.
                         </p>
@@ -837,7 +840,8 @@
         </div>
     </main>
     
-    <!-- Section culturelle -->
+
+
     <section class="cultural-section">
         <div class="container">
             <div class="cultural-content">
@@ -851,7 +855,6 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
         </div>
     </section>
     
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <h3 style="color: var(--gold); margin-bottom: 20px;">Share the delight</h3>
@@ -861,23 +864,22 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
                 <a href="#" class="social-link" data-popup="contact">💌</a>
             </div>
             <p style="color: var(--cream); opacity: 0.8;">
-                Made with ❤️ and mint tea
+                Made with ❤️ and powered by mint tea
             </p>
         </div>
     </footer>
     
-    <!-- Popups -->
+    <!-- popups -->
     <div class="popup-overlay" id="popup-overlay">
         <div class="popup">
             <button class="close-btn" id="close-popup">×</button>
             <div class="popup-content" id="popup-content">
-                <!-- Content will be dynamically inserted here -->
             </div>
         </div>
     </div>
     
     <script>
-        // Gestion du curseur personnalisé
+        // curson mng
         const cursor = document.querySelector('.custom-cursor');
         
         document.addEventListener('mousemove', (e) => {
@@ -885,7 +887,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             cursor.style.top = e.clientY + 'px';
         });
         
-        // Effet hover sur les éléments interactifs
+        //  hover effect on elements
         const interactiveElements = document.querySelectorAll('a, button, .ingredient-item, .step-item');
         
         interactiveElements.forEach(el => {
@@ -900,25 +902,8 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             });
         });
         
-        // Génération de particules flottantes
-        function createParticle() {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
-            particle.style.animationDelay = Math.random() * 2 + 's';
-            
-            document.getElementById('particles').appendChild(particle);
-            
-            setTimeout(() => {
-                particle.remove();
-            }, 6000);
-        }
         
-        // Créer des particules périodiquement
-        setInterval(createParticle, 300);
-        
-        // Animation des éléments au scroll
+        //  animation of elements +scroll
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -936,7 +921,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             observer.observe(el);
         });
         
-        // Scroll fluide pour les liens internes
+        // fluid scroll internal elmnts
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -950,7 +935,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             });
         });
         
-        // Effet parallax sur le hero
+        // parallax effecr on hero
         window.addEventListener('scroll', () => {
             const scrolled = window.pageYOffset;
             const hero = document.querySelector('.hero');
@@ -962,7 +947,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             }
         });
         
-        // Animation de typing pour le titre
+        // title type animation
         function typeWriter(element, text, speed = 100) {
             let i = 0;
             const originalText = element.textContent;
@@ -978,7 +963,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             type();
         }
         
-        // Effet de révélation progressive des ingrédients
+        // revelation animation of ingredients
         const ingredientItems = document.querySelectorAll('.ingredient-item');
         const ingredientObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry, index) => {
@@ -998,7 +983,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             ingredientObserver.observe(item);
         });
         
-        // Effet de compteur animé pour les temps de cuisson
+        // count 
         function animateNumber(element, target, duration = 2000) {
             let start = 0;
             const increment = target / (duration / 16);
@@ -1015,7 +1000,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             updateNumber();
         }
         
-        // Gestion des animations au hover pour les images
+        // hover anim
         const recipeImage = document.querySelector('.recipe-image');
         if (recipeImage) {
             recipeImage.addEventListener('mouseenter', () => {
@@ -1027,20 +1012,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             });
         }
         
-        // Effet de glitch subtil sur le titre principal
-        const mainTitle = document.querySelector('.hero h1');
-        if (mainTitle) {
-            setInterval(() => {
-                if (Math.random() < 0.1) { // 10% de chance
-                    mainTitle.style.textShadow = '2px 0 #ff0000, -2px 0 #00ffff';
-                    setTimeout(() => {
-                        mainTitle.style.textShadow = '0 0 30px rgba(212, 175, 55, 0.5)';
-                    }, 100);
-                }
-            }, 3000);
-        }
-        
-        // Système de particules avancé avec interaction
+        // particles interacrion
         class ParticleSystem {
             constructor() {
                 this.particles = [];
@@ -1093,7 +1065,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
                     particle.y += particle.vy;
                     particle.opacity -= 0.005;
                     
-                    // Interaction avec la souris
+                    //mouse interaction
                     const dx = this.mouse.x - particle.x;
                     const dy = this.mouse.y - particle.y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
@@ -1106,7 +1078,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
                     return particle.opacity > 0 && particle.y > -10;
                 });
                 
-                // Ajouter de nouvelles particules
+                // add particles
                 if (this.particles.length < 50 && Math.random() < 0.3) {
                     this.particles.push(this.createParticle());
                 }
@@ -1133,49 +1105,49 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             }
         }
         
-        // Initialiser le système de particules avancé
+        // particle system initialize
         new ParticleSystem();
         
-        // Système de Popups Interactifs
+        // popup system
         const popupOverlay = document.getElementById('popup-overlay');
         const popupContent = document.getElementById('popup-content');
         const closeBtn = document.getElementById('close-popup');
         
-        // Données des ingrédients
+        // ing data
         const ingredientData = {
             'milk': {
-                title: '🥛Whole premium milk',
-                content: 'Whole milk brings the rich, creamy taste that defines Jawhara.',
-                tip: 'Tip: Use organic milk for a more authentic flavor!'
+                title: '🥛 Whole premium milk',
+                content: 'Milk adds a smooth, creamy base that softens Jawhara’s rich nut and spice layers, creating a velvety balance of flavors.',
+                tip: 'Tip: gently warm it before mixing to enhance flavor and aroma.'
             },
             'dough': {
-                title: '🫓Warqa pastry dough',
+                title: '🫓 Warqa pastry dough',
                 content: 'The thin, delicate Warqa pastry gives Jawhara its signature crisp layers. Its light, flaky texture contrasts beautifully with the creamy filling, adding a satisfying crunch to every bite.',
-                tip: 'Tip: For best results, keep the dough covered with a damp cloth while you work to prevent it from drying out.'
+                tip: 'Tip: for best results, keep the dough covered with a damp cloth while you work to prevent it from drying out.'
             },
             'sugar': {
-                title: '🍚Sugar',
+                title: '◽ Sugar',
                 content: 'Sugar adds the gentle sweetness that balances Jawhara’s rich creaminess and crisp pastry. Its fine crystals dissolve perfectly into the milk mixture, creating a smooth, harmonious flavor.',
-                tip: 'Tip: Use fine caster sugar for quicker dissolving and a more even sweetness throughout the dessert.'
+                tip: 'Tip: use fine caster sugar for quicker dissolving and a more even sweetness throughout the dessert.'
             },
             'orange-blossom': {
-                title: '🌸Orange blossom water',
+                title: '🌸 Orange blossom water',
                 content: 'Orange blossom water brings a fragrant, floral note that lifts Jawhara’s sweetness and adds a touch of Moroccan elegance. Its delicate aroma makes each bite feel light, fresh, and irresistible.',
-                tip: 'Tip: Use it sparingly, just a few drops are enough to perfume the dessert without overpowering its other flavors.'
+                tip: 'Tip: use it sparingly, just a few drops are enough to perfume the dessert without overpowering its other flavors.'
             },
             'almonds': {
-                title: '🌰Flaked almonds',
+                title: '🌰 Flaked almonds',
                 content: 'Flaked almonds add a delicate crunch and nutty depth that perfectly complements Jawhara’s creamy filling and crisp pastry. They also bring a beautiful golden finish when lightly toasted.',
-                tip: 'Secret: Toast the almonds gently over low heat or in the oven until just golden, this enhances their flavor and adds an irresistible aroma.'
+                tip: 'Secret: toast the almonds gently over low heat or in the oven until just golden, this enhances their flavor and adds an irresistible aroma.'
             },
             'cinnamon': {
-                title: '🪵Cinnamon',
+                title: '🪵 Cinnamon',
                 content: 'Cinnamon adds a warm, aromatic spice that balances Jawhara’s sweetness and enhances its rich, nutty flavors. Its subtle heat and earthy notes give the dessert a comforting, traditional touch.',
-                tip: 'Tip: Use freshly ground cinnamon for a more vibrant aroma and deeper flavor, just a light sprinkle is enough to transform the dish.'
+                tip: 'Tip: use freshly ground cinnamon for a more vibrant aroma and deeper flavor. Just a light sprinkle is enough to transform the recipe.'
             }
         };
         
-        // Contenu des popups pour les boutons sociaux
+        // popup content for social links
         const socialPopups = {
             'share': {
                 title: '📤 Share the recipe',
@@ -1226,13 +1198,13 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
 
         };
         
-        // Ouvrir popup
+        // ouvrir popup
         function openPopup(content) {
             popupContent.innerHTML = content;
             popupOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
             
-            // Animation d'entrée avec delay pour les éléments
+            // animation+ delay
             setTimeout(() => {
                 const elements = popupContent.querySelectorAll('.popup-btn, .star, .popup-input');
                 elements.forEach((el, index) => {
@@ -1247,13 +1219,13 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             }, 100);
         }
         
-        // Fermer popup
+        // close popup
         function closePopup() {
             popupOverlay.classList.remove('active');
             document.body.style.overflow = 'auto';
         }
         
-        // Event listeners pour les boutons d'ingrédients
+        //event listeners ing
         document.addEventListener('click', (e) => {
             if (e.target.classList.contains('ingredient-btn')) {
                 const ingredient = e.target.dataset.ingredient;
@@ -1273,7 +1245,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
                 }
             }
             
-            // Event listeners pour les boutons sociaux
+            // event listeners buttons
             if (e.target.dataset.popup) {
                 e.preventDefault();
                 const popupType = e.target.dataset.popup;
@@ -1286,13 +1258,13 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             }
         });
         
-        // Fermer popup avec bouton X ou clic sur overlay
+        // close the popup w bouton or overly click
         closeBtn.addEventListener('click', closePopup);
         popupOverlay.addEventListener('click', (e) => {
             if (e.target === popupOverlay) closePopup();
         });
         
-        // Système de notation par étoiles
+        // rank 
         document.addEventListener('click', (e) => {
             if (e.target.classList.contains('star')) {
                 const rating = e.target.dataset.rating;
@@ -1307,10 +1279,10 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             }
         });
         
-        // Fonctions utilitaires pour les interactions
+        // interaction system
         function shareRecipe(platform) {
             const url = window.location.href;
-            const text = "Découvrez cette délicieuse recette de Jawhara, le dessert marocain traditionnel!";
+            const text = "Discover this tasty Jawhara recipe, the traditional moroccan dessert!";
             
             let shareUrl;
             switch(platform) {
@@ -1342,7 +1314,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             const activeStars = document.querySelectorAll('.star.active').length;
             const comment = document.querySelector('.popup-input').value;
             
-            // Simulation d'envoi
+            // confirmation
             const content = `
                 <h3>🎉 Thank you!</h3>
                 <p>Your rating of ${activeStars} star${activeStars > 1 ? 's' : ''} has been recorded!</p>
@@ -1355,26 +1327,42 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
         }
         
         function sendMessage() {
-            const inputs = document.querySelectorAll('.popup-input');
-            const name = inputs[0].value;
-            const email = inputs[1].value;
-            const message = inputs[2].value;
-            
-            if (name && email && message) {
-                const content = `
-                    <h3>✅ Message Sent!</h3>
-                    <p>Thank you ${name}! We will reply soon to ${email}</p>
-                    <div class="popup-buttons">
-                        <button class="popup-btn" onclick="closePopup()">Perfect!</button>
-                    </div>
-                `;
-                openPopup(content);
-            } else {
-                alert('Please fill in all fields!');
-            }
-        }
+    const inputs = document.querySelectorAll('.popup-input');
+    const name = inputs[0].value.trim();
+    const email = inputs[1].value.trim();
+    const message = inputs[2].value.trim();
+
+    // name inclusive
+    const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'-]{2,}$/;
+    if (!nameRegex.test(name)) {
+        alert("Please enter a valid name (letters only, at least 2 characters, e.g., O'Connor or Anne-Marie).");
+        return;
+    }
+
+    // email
+    const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+    }
+
+    if (!message) {
+        alert('Please enter your message.');
+        return;
+    }
+
+    const content = `
+        <h3>Message Sent!</h3>
+        <p>Thank you ${name}! We will reply soon to ${email}</p>
+        <div class="popup-buttons">
+            <button class="popup-btn" onclick="closePopup()">Perfect!</button>
+        </div>
+    `;
+    openPopup(content);
+}
+
         
-        // Effets de hover améliorés pour les images
+        // hover effect for images
         document.querySelectorAll('.ingredient-icon img').forEach(img => {
             img.addEventListener('mouseenter', () => {
                 img.style.transform = 'scale(1.1) rotate(5deg)';
@@ -1387,14 +1375,14 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             });
         });
         
-        // Keyboard navigation for accessibility
+        // clavier nav accessibility
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
                 closePopup();
             }
         });
         
-        // Effet de lueur qui suit la souris
+        // light effect following the mouse mouvement
         const glowEffect = document.createElement('div');
         glowEffect.style.cssText = `
             position: fixed;
@@ -1413,7 +1401,7 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             glowEffect.style.top = (e.clientY - 100) + 'px';
         });
         
-        // Son d'ambiance (simulé par des vibrations visuelles)
+        // sound 
         function createAmbientEffect() {
             const elements = document.querySelectorAll('.recipe-card');
             elements.forEach((el, index) => {
@@ -1426,10 +1414,10 @@ Today, I’m bringing it to you, so a taste of Morocco can brighten your summer.
             });
         }
         
-        // Démarrer l'effet d'ambiance périodiquement
+        // start ambiance effect
         setInterval(createAmbientEffect, 8000);
         
-        // Performance optimization: Pause animations when tab is not visible
+        // pause animation when tab isnt visible
         document.addEventListener('visibilitychange', () => {
             const animations = document.querySelectorAll('*');
             if (document.hidden) {
